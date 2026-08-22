@@ -1,5 +1,8 @@
 package basics
 
+import functions.courseName
+import functions.topLevelFunction
+
 fun main() {
     val name = "Dilip"
     println(name)
@@ -26,4 +29,9 @@ fun main() {
     """.trimIndent()
 
     println(multiline1)
+
+    val num = topLevelFunction()
+    println("Num is: $num")
+
+    println("courseName is: $courseName")
 }
