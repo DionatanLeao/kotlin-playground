@@ -12,6 +12,12 @@ open class User(
 
 class Student(name: String) : User(name) {
     override var isLoggedIn: Boolean = false
+
+    companion object {
+        const val noOffEnrolledCourses = 10
+        fun country() = "USA"
+    }
+
     override fun login() {
         println("Inside Student Login")
         super.login()
@@ -26,6 +32,10 @@ fun main() {
     student.login()
     student.isLoggedIn = true
     println("Logger in values is: ${student.isLoggedIn}")
+
+    val country = Student.country()
+    println("Country is: $country")
+    println("noOffEnrolledCourses is: ${Student.noOffEnrolledCourses}")
 
     val instructor = Instructor("Dilip")
     println("name is: ${instructor.name}")
