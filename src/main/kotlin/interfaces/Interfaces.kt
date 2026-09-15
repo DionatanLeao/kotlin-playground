@@ -43,6 +43,26 @@ class NoSqlCourseRepository : CourseRepository {
     }
 }
 
+interface A {
+    fun doSomething() {
+        println("doSomething in A")
+    }
+}
+
+interface B {
+    fun doSomething() {
+        println("doSomething in B")
+    }
+}
+
+class AB: A, B {
+    override fun doSomething() {
+        super<A>.doSomething()
+        super<B>.doSomething()
+        println("doSomething in AB")
+    }
+}
+
 fun main() {
     val sqlCourseRepository = SqlCourseRepository()
     val course = sqlCourseRepository.getById(1)
@@ -56,4 +76,7 @@ fun main() {
     println("Course is $course1")
     val courseId1 = noSqlCourseRepository.save(course1)
     println("CourseId is $courseId1")
+
+    val ab = AB()
+    ab.doSomething()
 }
