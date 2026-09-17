@@ -8,6 +8,16 @@ open class User(
     open fun login() {
         println("Inside user Login")
     }
+
+    private fun secret() {
+        println("Inside user private secret")
+    }
+
+    protected open fun logout() {
+        println("Inside user protect logout")
+    }
+
+
 }
 
 class Student(name: String) : User(name) {
@@ -21,6 +31,11 @@ class Student(name: String) : User(name) {
     override fun login() {
         println("Inside Student Login")
         super.login()
+    }
+
+    public override fun logout() {
+        super.logout()
+        println("Inside Student logout")
     }
 }
 
