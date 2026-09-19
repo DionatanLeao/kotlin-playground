@@ -3,8 +3,16 @@ package classes
 data class Course(
     val id: Int,
     val name: String,
-    val author: String
+    val author: String,
+    val courseCategory: CourseCategory = CourseCategory.DEVELOPMENT
 )
+
+enum class CourseCategory {
+    DEVELOPMENT,
+    BUSINESS,
+    DESIGN,
+    MARKETING
+}
 
 fun main() {
     val course = Course(
@@ -25,6 +33,13 @@ fun main() {
         id = 3,
         author = "Dilip"
     )
-
     println(course3)
+
+    val marketingCourse = Course(
+        4,
+        "Facebook Marketing",
+        "Dilip",
+        CourseCategory.MARKETING
+    )
+    println(marketingCourse)
 }
