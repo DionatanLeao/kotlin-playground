@@ -78,8 +78,8 @@ A JVM pode interpretar bytecode e compilar trechos para código de máquina dura
 - [X] Introdução ao Kotlin e à JVM
 - [X] Processo de compilação e bytecode
 - [X] Variáveis (`val` e `var`)
-- [ ] Tipos de dados e operadores
-- [ ] Estruturas condicionais (`if` e `when`)
+- [X] Tipos de dados e operadores
+- [X] Estruturas condicionais (`if` e `when`)
 - [ ] Estruturas de repetição
 - [ ] Funções e expressões lambda
 - [ ] Null Safety
