@@ -10,4 +10,20 @@ fun main() {
     println(age)
     age = 35
     println(age)
+
+    val salary = 30000L
+    println(salary)
+
+    val course = "Kotlin Spring"
+    println("course : $course and the course length is ${course.length}")
+
+    val multiline = "ABC \n DEF"
+    println(multiline)
+
+    val multiline1 = """
+        ABC
+        DEF
+    """.trimIndent()
+
+    println(multiline1)
 }
