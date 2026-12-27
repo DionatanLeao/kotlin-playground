@@ -80,7 +80,7 @@ A JVM pode interpretar bytecode e compilar trechos para código de máquina dura
 - [X] Variáveis (`val` e `var`)
 - [X] Tipos de dados e operadores
 - [X] Estruturas condicionais (`if` e `when`)
-- [ ] Estruturas de repetição
+- [X] Estruturas de repetição
 - [ ] Funções e expressões lambda
 - [ ] Null Safety
 - [ ] Classes, objetos e construtores
