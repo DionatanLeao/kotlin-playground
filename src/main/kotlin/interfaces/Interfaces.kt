@@ -3,6 +3,7 @@ package interfaces
 import classes.Course
 
 interface CourseRepository {
+    val isCoursePersisted: Boolean
     fun getById(id: Int): Course
     fun save(course: Course): Int {
         println("course: $course")
@@ -15,6 +16,8 @@ interface Repository {
 }
 
 class SqlCourseRepository : CourseRepository, Repository {
+    override var isCoursePersisted: Boolean = false
+
     override fun getById(id: Int): Course {
         return Course(
             id,
@@ -23,12 +26,19 @@ class SqlCourseRepository : CourseRepository, Repository {
         )
     }
 
+    override fun save(course: Course): Int {
+        isCoursePersisted = true
+        return super.save(course)
+    }
+
     override fun getAll(): Any {
         return 1
     }
 }
 
 class NoSqlCourseRepository : CourseRepository {
+    override val isCoursePersisted: Boolean = false
+
     override fun getById(id: Int): Course {
         return Course(
             id,
@@ -68,6 +78,7 @@ fun main() {
     val course = sqlCourseRepository.getById(1)
     println("Course is $course")
     val courseId = sqlCourseRepository.save(course)
+    println("Course persisted value is ${sqlCourseRepository.isCoursePersisted}")
     println("CourseId is $courseId")
 
 
